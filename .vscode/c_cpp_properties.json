@@ -1,0 +1,46 @@
+{
+    "configurations": [
+        {
+            "name": "kos-dreamcast",
+            // The IntelliSense mode that provides include paths from the compiler
+            "intelliSenseMode": "gcc-arm", 
+            
+            // Path to the sh-elf-gcc compiler
+            "compilerPath": "/opt/toolchains/dc/sh-elf/bin/sh-elf-gcc",
+            
+            // Compiler arguments that IntelliSense should be aware of
+            "compilerArgs": [
+                "-ml",
+                "-m4-nofpu",
+                "-O2",
+                "-fno-strict-aliasing",
+                "-ffunction-sections",
+                "-fdata-sections"
+            ],
+            
+            // The most important part: the list of include directories for IntelliSense
+            "includePath": [
+                // KOS core headers
+                "${workspaceFolder}/**",
+                "/opt/toolchains/dc/kos/include",
+                
+                // KOS-Ports headers
+                "/opt/toolchains/dc/kos-ports/include",
+
+                // GCC internal headers (this version number may need adjustment)
+                "/opt/toolchains/dc/sh-elf/lib/gcc/sh-elf/13.2.0/include",
+                "/opt/toolchains/dc/sh-elf/lib/gcc/sh-elf/13.2.0/include-fixed",
+                "/opt/toolchains/dc/sh-elf/sh-elf/include"
+            ],
+            "defines": [
+                "__STDC__",
+                "__KOS__",
+                "SH_BIG_ENDIAN"
+            ],
+            "cStandard": "c11",
+            "cppStandard": "c++17"
+        }
+    ],
+    "version": 4
+}
+
